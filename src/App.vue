@@ -10,9 +10,15 @@ const cargando = ref(false)
 const lento = ref(false)
 const error = ref('')
 
-const esAdecuado = computed(
-  () => resultado.value?.clasificacion?.toLowerCase() === 'adecuado'
-)
+const NIVELES = {
+  '0': { texto: 'Óptimo', clase: 'ok' },
+  '1': { texto: 'Advertencia', clase: 'advertencia' },
+  '2': { texto: 'Crítico', clase: 'critico' },
+}
+const nivel = computed(() => {
+  const c = String(resultado.value?.clasificacion ?? '').trim()
+  return NIVELES[c] ?? { texto: c, clase: 'advertencia' }
+})
 
 async function predecir() {
   cargando.value = true
@@ -72,9 +78,9 @@ async function predecir() {
     <p v-if="error" class="tarjeta error">{{ error }}</p>
 
     <section v-if="resultado" class="resultados">
-      <div class="tarjeta clasificacion" :class="esAdecuado ? 'ok' : 'alerta'">
+      <div class="tarjeta clasificacion" :class="nivel.clase">
         <span class="etiqueta">Clasificación</span>
-        <span class="valor">{{ resultado.clasificacion }}</span>
+        <span class="valor">{{ nivel.texto }}</span>
         <span class="detalle">Cultivo: {{ resultado.tipo_cultivo }}</span>
       </div>
 

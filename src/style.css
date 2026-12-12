@@ -33,7 +33,9 @@ button:disabled { opacity: .6; cursor: wait; }
 .detalle { font-size: .9rem; color: #5a6b60; }
 .clasificacion.ok { border-left: 6px solid #2e7d4f; }
 .clasificacion.ok .valor { color: #2e7d4f; }
-.clasificacion.alerta { border-left: 6px solid #c2410c; }
-.clasificacion.alerta .valor { color: #c2410c; }
+.clasificacion.advertencia { border-left: 6px solid #b45309; }
+.clasificacion.advertencia .valor { color: #b45309; }
+.clasificacion.critico { border-left: 6px solid #b91c1c; }
+.clasificacion.critico .valor { color: #b91c1c; }
 .nota { text-align: center; color: #5a6b60; font-size: .9rem; margin: 0; }
 @media (max-width: 420px) { .rejilla { grid-template-columns: 1fr; } .fila { flex-direction: column; } }
