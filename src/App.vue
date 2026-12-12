@@ -39,6 +39,7 @@ async function predecir() {
         : e.message
   } finally {
     clearTimeout(aviso)
+    lento.value = false
     cargando.value = false
   }
 }
