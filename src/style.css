@@ -39,3 +39,15 @@ button:disabled { opacity: .6; cursor: wait; }
 .clasificacion.critico .valor { color: #b91c1c; }
 .nota { text-align: center; color: #5a6b60; font-size: .9rem; margin: 0; }
 @media (max-width: 420px) { .rejilla { grid-template-columns: 1fr; } .fila { flex-direction: column; } }
+.interruptor { display: flex; align-items: center; gap: 8px; font-weight: 500 !important; margin-top: 10px; cursor: pointer; }
+.interruptor input { width: 18px; height: 18px; }
+.mediciones { display: flex; flex-direction: column; gap: 12px; margin-top: 6px; }
+.ayuda { margin: 0; font-size: .9rem; color: #5a6b60; }
+.enlace { background: none; color: #2e7d4f; padding: 0; min-width: 0; text-decoration: underline; font-size: .9rem; margin-left: 4px; }
+fieldset { border: 1px solid #dfe8e1; border-radius: 10px; padding: 10px 12px 12px; margin: 0; }
+legend { font-weight: 600; padding: 0 4px; font-size: .95rem; }
+.campos { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.campo { display: flex; flex-direction: column; gap: 4px; font-size: .85rem; color: #3b4a40; }
+.campo input, .campo select { font-size: .95rem; padding: 8px 10px; border: 1px solid #c9d6cc; border-radius: 8px; width: 100%; }
+.campo.cambiado input, .campo.cambiado select { border-color: #2e7d4f; background: #eef7f1; }
+@media (max-width: 420px) { .campos { grid-template-columns: 1fr; } }
